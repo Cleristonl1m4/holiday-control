@@ -4,6 +4,8 @@ import lombok.*;
 
 import java.time.LocalDate;
 
+import static java.time.LocalDate.*;
+
 @Entity
 @Table(name = "BI_FERIADOS")
 @Getter
@@ -14,4 +16,5 @@ public class BiHolidays {
     @Id
     @Column(name = "DATA_FERIADO")
     private LocalDate date;
+
 }

@@ -1,5 +1,7 @@
 package com.reptec.holiday_control.controllers;
 
+import com.reptec.holiday_control.domain.BiHolidays;
+import com.reptec.holiday_control.domain.BiHolidaysRequestDTO;
 import com.reptec.holiday_control.domain.BiHolidaysResponseDTO;
 import com.reptec.holiday_control.services.BiHolidaysService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +21,12 @@ public class BiHolidaysController {
     public ResponseEntity<List<BiHolidaysResponseDTO>> getAll(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10")  int size) {
         List<BiHolidaysResponseDTO> allBiHolidays = this.biHolidaysService.getAll(page,size);
         return  ResponseEntity.ok(allBiHolidays);
+    }
+
+    @PostMapping
+    public ResponseEntity<BiHolidays> postBiHolidays(@RequestParam int year, @RequestParam int month, @RequestParam int day) {
+        BiHolidays biHolidays = this.biHolidaysService.crateholiday(year,month,day);
+        return  ResponseEntity.ok(biHolidays);
     }
 
 }
