@@ -3,6 +3,8 @@ package com.reptec.holiday_control.services;
 import com.reptec.holiday_control.domain.BiHolidays;
 import com.reptec.holiday_control.domain.BiHolidaysResponseDTO;
 import com.reptec.holiday_control.repositories.BiHolidaysReppository;
+import jakarta.transaction.Transaction;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -35,5 +37,11 @@ public class BiHolidaysService {
         biHolidays.setDate(LocalDate.of(year,month,day));
         biHolidaysRepository.save(biHolidays);
         return biHolidays;
+    }
+    @Transactional
+    public void deleteBiHoliday(LocalDate date) {
+        BiHolidays biHolidays = biHolidaysRepository.findByDate(date)
+                .orElseThrow(() -> new RuntimeException("Data não encontrada: " + date));
+        biHolidaysRepository.deleteByDate(biHolidays.getDate());
     }
 }
