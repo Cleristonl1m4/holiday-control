@@ -41,7 +41,7 @@ public class BiHolidaysService {
     @Transactional
     public void deleteBiHoliday(LocalDate date) {
         BiHolidays biHolidays = biHolidaysRepository.findByDate(date)
-                .orElseThrow(() -> new RuntimeException("Data não encontrada: " + date));
+                .orElseThrow(() -> new RuntimeException("Feriado não encontrada: " + date));
         biHolidaysRepository.deleteByDate(biHolidays.getDate());
     }
 }

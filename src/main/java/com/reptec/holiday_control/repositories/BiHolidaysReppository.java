@@ -10,8 +10,6 @@ import java.util.Optional;
 @Repository
 public interface BiHolidaysReppository extends JpaRepository<BiHolidays, LocalDate> {
     Optional<BiHolidays> findByDate(LocalDate date);
-
     void deleteByDate(LocalDate date);
-
     boolean existsByDate(LocalDate of);
 }
